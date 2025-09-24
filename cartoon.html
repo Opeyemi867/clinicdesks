@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Walk Cycle Sprite Demo</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #87CEEB, #98FB98);
+      height: 100vh;
+      position: relative;
+    }
+
+    #character {
+      position: absolute;
+      bottom: 50px;
+      left: -200px;
+      width: 200px;
+      height: 200px;
+      background-image: url('walk_spritesheet.png');
+      background-repeat: no-repeat;
+      /* assuming 8 frames in one row each frame is equal width */
+      background-size: 1600% 100%; /* 8 frames → 800% but double size for safety if extra space */
+    }
+  </style>
+</head>
+<body>
+  <div id="sun"></div>
+  <div id="character"></div>
+  <div id="endText" style="
+      position:absolute; top:40%; left:50%; transform:translate(-50%,-50%);
+      font-size:4rem; color:white; font-family:Arial, sans-serif;
+      text-shadow:2px 2px 5px rgba(0,0,0,0.7); display:none;
+  ">The End</div>
+
+  <script>
+    const character = document.getElementById('character');
+    const sun = document.getElementById('sun');
+    const endText = document.getElementById('endText');
+    
+    // animate sun
+    sun.animate([
+      { top: "100%" },
+      { top: "10%" }
+    ], {
+      duration: 5000,
+      fill: "forwards",
+      easing: "ease-out"
+    });
+
+    // walk across screen
+    character.animate([
+      { left: "-200px" },
+      { left: "100%" }
+    ], {
+      duration: 8000,
+      delay: 5000,
+      fill: "forwards",
+      easing: "linear"
+    });
+
+    // Animate frame changes (sprite sheet animation)
+    let frameCount = 8;
+    let currentFrame = 0;
+    let spriteWidth = 1 / frameCount;  // fraction of background
+    // Set up interval for walking frames
+    let walkInterval = setInterval(() => {
+      currentFrame = (currentFrame + 1) % frameCount;
+      character.style.backgroundPosition = `-${currentFrame * 100}% 0`;
+    }, 100); // change every 100ms → speed of walk
+
+    // Stop interval and show The End after animation
+    setTimeout(() => {
+      clearInterval(walkInterval);
+      endText.style.display = 'block';
+    }, 5000 + 8000 + 1000);
+
+  </script>
+</body>
+</html>

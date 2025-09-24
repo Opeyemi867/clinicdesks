@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ClinicDesk — Digital Front Desk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      background: linear-gradient(-45deg,#34d399,#10b981,#06b6d4,#3b82f6);
+      background-size: 400% 400%;
+      animation: gradient 10s ease infinite;
+    }
+    @keyframes gradient {
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    /* Hero Section Images */
+    section.flex-1 img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Responsive Typography */
+    h2 {
+      font-size: 2.5rem;
+    }
+    p {
+      font-size: 1rem;
+    }
+
+    /* Adjust padding and gaps for smaller screens */
+    @media (max-width: 1024px) {
+      section.flex-1 {
+        text-align: center;
+      }
+      section.flex-1 img {
+        margin: 0 auto;
+      }
+      h2 {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section.flex-col.md\\:flex-row {
+        flex-direction: column !important;
+        gap: 4rem !important;
+      }
+      section.flex-1 {
+        width: 100%;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      p {
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main.grid.md\\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+      }
+      main.grid.md\\:grid-cols-2 > section {
+        padding: 1.5rem !important;
+      }
+      h2 {
+        font-size: 1.8rem;
+      }
+      p {
+        font-size: 0.9rem;
+      }
+      button, input, select, textarea {
+        font-size: 0.95rem;
+        padding: 10px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      h2 {
+        font-size: 1.6rem;
+      }
+      p {
+        font-size: 0.85rem;
+      }
+      button, input, select, textarea {
+        font-size: 0.9rem;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="flex justify-between items-center px-6 py-4 bg-white/20 backdrop-blur-xl sticky top-0 shadow-lg z-20">
+    <h1 class="text-2xl font-extrabold text-white flex items-center gap-2">
+      <i data-lucide="activity" class="w-6 h-6"></i> ClinicDesk
+    </h1>
+    <a href="login.html">
+      <button class="px-5 py-2 rounded-full bg-white/20 text-white font-semibold shadow hover:bg-white/30 transition">
+        Logout
+      </button>
+    </a>
+  </header>
+
+  <!-- Hero -->
+  <section class="flex-col md:flex-row flex-1 items-center justify-center p-8 gap-10">
+    <!-- Left Side -->
+    <div class="flex-1 text-white space-y-6">
+      <h2 class="text-4xl md:text-5xl font-bold leading-tight">Your <span class="text-yellow-300">Health</span>, Our Priority</h2>
+      <p class="max-w-md text-white/80">AI-powered symptom checker with instant doctor booking. Your digital hospital front desk.</p>
+      <div class="flex gap-4 flex-wrap justify-center">
+        <a href="#symptom" class="px-6 py-3 rounded-lg bg-white text-emerald-600 font-semibold shadow hover:scale-105 transition">Start Check</a>
+        <a href="#booking" class="px-6 py-3 rounded-lg bg-yellow-400 text-gray-800 font-semibold shadow hover:scale-105 transition">Book Doctor</a>
+      </div>
+    </div>
+    <!-- Right Side Illustration -->
+    <!-- <div class="flex-1 relative">
+      <img src="https://cdn3d.iconscout.com/3d/premium/thumb/doctor-5795150-4842062.png"
+        alt="Doctor" class="w-full drop-shadow-2xl animate-bounce-slow" />
+       <div class="absolute -bottom-6 -left-6 bg-white/20 backdrop-blur-lg rounded-2xl p-4 text-white text-sm shadow-lg">
+        👨‍⚕️ Dr. Adedigba Opeyemi Online
+      </div> -->
+    <!-- </div>
+  </section>  -->
+
+  <!-- Symptom + Booking Panels -->
+  <main class="grid md:grid-cols-2 gap-10 p-8" id="symptom">
+
+    <!-- Symptom Checker -->
+    <section class="bg-white/30 backdrop-blur-xl rounded-2xl shadow-xl p-8 text-gray-900 relative overflow-hidden">
+      <h3 class="flex items-center gap-2 text-xl font-semibold text-emerald-700 mb-4">
+        <i data-lucide="stethoscope" class="w-5 h-5"></i> Symptom Checker
+      </h3>
+
+      <textarea id="symptoms" rows="4"
+        class="w-full rounded-xl p-3 border-0 shadow-inner focus:ring-2 focus:ring-emerald-400"
+        placeholder="Describe your symptoms (e.g., fever, sore throat, headache)"></textarea>
+      <button id="checkBtn"
+        class="mt-4 w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold rounded-xl shadow hover:scale-105 transition">
+        Analyze Symptoms
+      </button>
+      <div id="suggestions" class="mt-6 space-y-4"></div>
+    </section>
+
+    <!-- Booking -->
+    <section class="bg-white/30 backdrop-blur-xl rounded-2xl shadow-xl p-8 text-gray-900 relative overflow-hidden" id="booking">
+      <h3 class="flex items-center gap-2 text-xl font-semibold text-emerald-700 mb-4">
+        <i data-lucide="calendar" class="w-5 h-5"></i> Book Appointment
+      </h3>
+      <form id="bookingForm" class="space-y-4">
+        <input id="name" placeholder="Full Name" required class="w-full rounded-xl p-3 border-0 shadow-inner focus:ring-2 focus:ring-emerald-400"/>
+        <input id="phone" placeholder="Phone" required class="w-full rounded-xl p-3 border-0 shadow-inner focus:ring-2 focus:ring-emerald-400"/>
+        <input id="email" placeholder="Email (optional)" class="w-full rounded-xl p-3 border-0 shadow-inner focus:ring-2 focus:ring-emerald-400"/>
+        <input id="datetime" type="datetime-local" required class="w-full rounded-xl p-3 border-0 shadow-inner focus:ring-2 focus:ring-emerald-400"/>
+        <select id="department" class="w-full rounded-xl p-3 border-0 shadow-inner focus:ring-2 focus:ring-emerald-400">
+          <option>General Practitioner</option>
+          <option>Pediatrics</option>
+          <option>ENT</option>
+        </select>
+        <textarea id="notes" rows="3" placeholder="Notes / Extra" class="w-full rounded-xl p-3 border-0 shadow-inner focus:ring-2 focus:ring-emerald-400"></textarea>
+        <button class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold rounded-xl shadow hover:scale-105 transition">
+          Confirm Booking
+        </button>
+        <p id="bookingStatus" class="text-sm text-gray-700 mt-2"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Firebase & Scripts -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyABlBLJn4NauGc8dWdRGLLRPsm-EaXQKUQ",
+      authDomain: "hackaton-b1dcf.firebaseapp.com",
+      projectId: "hackaton-b1dcf",
+      storageBucket: "hackaton-b1dcf.firebasestorage.app",
+      messagingSenderId: "700410689703",
+      appId: "1:700410689703:web:5457aef7cc3e48f1148382",
+      measurementId: "G-YCM1D5CYWC"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    document.querySelectorAll("[data-lucide]").forEach(el => lucide.createIcons());
+
+    // Symptom Checker Logic
+    const LOOKUP = [
+      { keywords: ['fever','temperature'], causes: ['Viral infection (flu)', 'Malaria'], severity: 'medium' },
+      { keywords: ['headache','migraine'], causes: ['Tension headache', 'Migraine'], severity: 'low' },
+      { keywords: ['sore throat'], causes: ['Viral pharyngitis', 'Strep throat'], severity: 'medium' },
+      { keywords: ['cough','breathing'], causes: ['Bronchitis', 'Possible pneumonia — urgent'], severity: 'urgent' }
+    ];
+    function normalize(text){ return text.toLowerCase(); }
+    function suggestCauses(text){ const t=normalize(text); const found=[]; LOOKUP.forEach(item=>{if(item.keywords.some(k=>t.includes(k)))found.push(item);}); return found.length ? found : [{ causes: ['Common cold or mild infection'], severity: 'low' }]; }
+    const checkBtn=document.getElementById("checkBtn"), symptomsInput=document.getElementById("symptoms"), suggestionsEl=document.getElementById("suggestions");
+    checkBtn.addEventListener("click", ()=>{
+      const text=symptomsInput.value.trim();
+      if(!text){ alert("Please enter symptoms"); return; }
+      const results=suggestCauses(text);
+      suggestionsEl.innerHTML=results.map(r=>`<div class="p-4 rounded-xl bg-white/80 shadow"><div class="flex justify-between"><strong>Possible causes:</strong><span class="text-sm ${r.severity==='urgent'?'text-red-600':'text-gray-600'}">${r.severity}</span></div><ul class="list-disc pl-5 mt-2 text-sm">${r.causes.map(c=>`<li>${c}</li>`).join("")}</ul></div>`).join("");
+      if(!document.getElementById("bookSystemBtn")){
+        const bookBtn=document.createElement("button");
+        bookBtn.id="bookSystemBtn";
+        bookBtn.textContent="📅 Book for this system";
+        bookBtn.className="mt-4 w-full py-3 bg-gradient-to-r from-yellow-400 to-orange-400 text-gray-900 font-bold rounded-xl shadow hover:scale-105 transition";
+        suggestionsEl.appendChild(bookBtn);
+        bookBtn.addEventListener("click", ()=>{
+          const causesText=results.map(r=>`${r.causes.join(", ")} (Severity: ${r.severity})`).join("\n");
+          document.getElementById("notes").value=`Symptom Analysis:\n${causesText}`;
+          document.getElementById("booking").scrollIntoView({ behavior:"smooth" });
+        });
+      }
+    });
+
+    // Booking Logic
+    const bookingForm=document.getElementById("bookingForm"), bookingStatus=document.getElementById("bookingStatus");
+    bookingForm.addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      bookingStatus.textContent="⏳ Saving booking...";
+      try{
+        await addDoc(collection(db,"bookings"),{
+          name:document.getElementById("name").value,
+          phone:document.getElementById("phone").value,
+          email:document.getElementById("email").value,
+          datetime:document.getElementById("datetime").value,
+          department:document.getElementById("department").value,
+          notes:document.getElementById("notes").value,
+          createdAt:new Date().toISOString()
+        });
+        bookingStatus.textContent="✅ Booking saved successfully!";
+        bookingForm.reset();
+      }catch(err){
+        console.error(err);
+        bookingStatus.textContent="❌ Failed to save booking.";
+      }
+    });
+  </script>
+</body>
+</html>

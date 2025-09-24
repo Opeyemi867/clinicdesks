@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Signup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="w-full max-w-md bg-white p-8 rounded shadow">
+    <h2 class="text-2xl font-bold mb-6 text-center text-green-700">Doctor Signup</h2>
+
+    <form id="signupForm">
+      <input type="email" id="signupEmail" placeholder="Email" class="w-full mb-4 p-2 border border-gray-300 rounded focus:outline-none focus:border-green-500">
+      <input type="password" id="signupPassword" placeholder="Password" class="w-full mb-4 p-2 border border-gray-300 rounded focus:outline-none focus:border-green-500">
+      <button type="submit" class="w-full bg-green-500 text-white p-2 rounded hover:bg-green-600">Sign Up</button>
+    </form>
+
+    <p class="mt-4 text-center text-sm">
+      Already have an account? 
+      <a href="doclog.html" class="text-green-600 hover:underline">Login</a>
+    </p>
+
+    <p id="message" class="mt-2 text-center text-red-500"></p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA9hQE9uUtbUjbskpmAfrxJHqiKfSsq9-k",
+      authDomain: "clinic-6becd.firebaseapp.com",
+      projectId: "clinic-6becd",
+      storageBucket: "clinic-6becd.firebasestorage.app",
+      messagingSenderId: "362602937045",
+      appId: "1:362602937045:web:855631660e5e07d7af005c",
+      measurementId: "G-72MQ9ND7Z0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const auth = getAuth();
+
+    const signupForm = document.getElementById("signupForm");
+    const message = document.getElementById("message");
+
+    signupForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("signupEmail").value;
+      const password = document.getElementById("signupPassword").value;
+
+      createUserWithEmailAndPassword(auth, email, password)
+        .then(() => {
+          message.textContent = "Signup successful! You can now log in.";
+          message.style.color = "green";
+          signupForm.reset();
+        })
+        .catch((error) => {
+          message.textContent = error.message;
+          message.style.color = "red";
+        });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="w-full max-w-md bg-white p-8 rounded shadow">
+    <h2 class="text-2xl font-bold mb-6 text-center text-green-700">Doctor Login</h2>
+
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" class="w-full mb-4 p-2 border border-gray-300 rounded focus:outline-none focus:border-green-500">
+      <input type="password" id="loginPassword" placeholder="Password" class="w-full mb-4 p-2 border border-gray-300 rounded focus:outline-none focus:border-green-500">
+      <button type="submit" class="w-full bg-green-500 text-white p-2 rounded hover:bg-green-600">Login</button>
+    </form>
+
+
+        <p class="mt-4 text-center text-sm">
+      Don't have an account? 
+      <a href="doctor.html" class="text-green-600 hover:underline">Sign up</a>
+    </p>
+
+    <p id="message" class="mt-4 text-center text-red-500"></p>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-analytics.js";
+
+    // Your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyA9hQE9uUtbUjbskpmAfrxJHqiKfSsq9-k",
+      authDomain: "clinic-6becd.firebaseapp.com",
+      projectId: "clinic-6becd",
+      storageBucket: "clinic-6becd.firebasestorage.app",
+      messagingSenderId: "362602937045",
+      appId: "1:362602937045:web:855631660e5e07d7af005c",
+      measurementId: "G-72MQ9ND7Z0"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const auth = getAuth();
+
+    const loginForm = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+
+      signInWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          message.textContent = "Login successful! Redirecting...";
+          message.style.color = "green";
+          loginForm.reset();
+          // Redirect to doctor dashboard
+          window.location.href = "bookings.html"; // create this page
+        })
+        .catch((error) => {
+          message.textContent = error.message;
+          message.style.color = "red";
+        });
+    });
+  </script>
+</body>
+</html>
